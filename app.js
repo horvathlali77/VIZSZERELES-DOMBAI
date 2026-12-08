@@ -1,5 +1,3 @@
-const business = { phone: '', email: '' };
-
 const jobs = {
   csap: ['Csaptelep vagy szelep cseréje', 'Régi szerelvény leszerelése', 'Új csaptelep vagy szelep és tömítések', 'Beszerelés és szivárgásellenőrzés'],
   cso: ['Vízvezeték javítása', 'Hiba helyének felmérése', 'Csőszakasz és csatlakozók', 'Javítás és próba'],
@@ -89,20 +87,9 @@ projects.forEach((project, index) => {
   document.querySelector('#projects').append(button);
 });
 
-for (const [type, value] of Object.entries(business)) {
-  if (!value) continue;
-  const link = document.createElement('a');
-  link.href = type === 'phone' ? 'tel:' + value.replace(/[^\d+]/g, '') : 'mailto:' + value;
-  link.textContent = value;
-  document.querySelector('#business-' + type).replaceChildren(link);
-}
-
 const form = document.querySelector('#quote');
 const status = document.querySelector('#form-status');
-if (business.email) {
-  document.querySelector('#form-button').textContent = 'Megnyitás e-mailben';
-  document.querySelector('#form-note').textContent = 'Adjon meg legalább egy elérhetőséget. A küldést a levelezőprogramban tudja befejezni.';
-}
+const quoteEmail = document.querySelector("#business-email").href;
 form.addEventListener('submit', event => {
   event.preventDefault();
   const data = new FormData(form);
@@ -123,16 +110,7 @@ form.addEventListener('submit', event => {
     data.get('message').trim()
   ];
   const message = lines.join('\r\n');
-  if (business.email) {
-    location.href = 'mailto:' + business.email + '?subject=' +
-      encodeURIComponent('Vízszerelési ajánlatkérés') + '&body=' + encodeURIComponent(message);
-    status.textContent = 'A küldést a levelezőprogramban fejezheti be.';
-    return;
-  }
-  const download = document.createElement('a');
-  download.href = URL.createObjectURL(new Blob([message], { type: 'text/plain;charset=utf-8' }));
-  download.download = 'vizszereles-ajanlatkeres.txt';
-  download.click();
-  setTimeout(() => URL.revokeObjectURL(download.href), 1000);
-  status.textContent = 'Az ajánlatkérés letöltése elindult.';
+  location.href = quoteEmail + '?subject=' +
+    encodeURIComponent('Vízszerelési ajánlatkérés') + '&body=' + encodeURIComponent(message);
+  status.textContent = 'A küldést a levelezőprogramban fejezheti be.';
 });

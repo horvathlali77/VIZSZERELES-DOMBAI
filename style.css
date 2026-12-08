@@ -23,7 +23,7 @@ nav a:hover,footer a:hover{color:var(--blue)}
 .hero-grid{display:grid;grid-template-columns:1fr 1.06fr;gap:48px;align-items:center}
 h1,h2,h3,p{margin:0}
 h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.055em}
-h1{font-size:clamp(3.2rem,6.1vw,6rem)}
+h1{font-size:clamp(2rem,4.1vw,4.25rem)}
 h1 span{color:var(--blue)}
 h2{font-size:clamp(2rem,4vw,3.55rem)}
 h3{font-size:1.19rem;line-height:1.25;letter-spacing:-.02em}
